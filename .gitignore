@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+alembic.ini 
+migrations/env.py
+migrations/script.py.mako
