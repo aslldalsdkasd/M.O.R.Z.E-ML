@@ -1,8 +1,8 @@
 from fastapi import FastAPI
-import uvicorn
+import unicorn
 from ..models_SQL.connection import check_db, engine
 from contextlib import asynccontextmanager
-
+from .auth import auth as auth_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -12,10 +12,9 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+app.include_router(auth_router)
 
 @app.get('/')
 def get():
-    return(engine)
+    return('its work')
 
-if __name__ == '__main__':
-    uvicorn.run(app, host='127.0.0.1', port=8000)

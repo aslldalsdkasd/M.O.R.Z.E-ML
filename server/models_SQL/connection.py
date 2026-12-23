@@ -1,7 +1,13 @@
+
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
 from typing import AsyncGenerator
 from .models import Base
-engine = create_async_engine('postgresql+psycopg://postgres:postgres@localhost/database_S')
+from pathlib import Path
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).resolve().parent.parent.parent / ".env")
+import os
+
+engine = create_async_engine(os.getenv('DATABASE_URL'))
 
 AsyncSessionLocal = async_sessionmaker(
     bind=engine,
